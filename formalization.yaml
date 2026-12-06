@@ -1,10 +1,11 @@
 version: v0.4
 project:
-  name: Finite reference design and inverse from supplied projected Bloch data
+  name: Reference count and injectivity from supplied projected Bloch data
   description: For finite Fourier support without zero or opposite labels in dimension at least three,
-    an exact shared two-quadrature reference design identifies arbitrary complex payload coefficients
-    and positive reference gains from the supplied projected Haar powers and complete centered third
-    jets.
+    there exist references, anchors and a phase map with the stated reference count, distinct anchors
+    for each target and proper observed spans. With these choices fixed, equal supplied Haar line powers
+    and centered third jets on the observed planes and lines force equal complex payloads and positive
+    reference gains.
   authors:
   - name: Mark Gladden
   responsible_maintainers:
@@ -24,9 +25,9 @@ sources:
   - name: Mark Gladden
   type: paper
   id: sha256:3b98a46c5b317805b70ba7e0b64232d1682770713bdf673c058f6a1f3f196bb1
-  location: C180 Pass B2, Theorem 1 and Eqs. (6)–(8), (11)–(12), pp. 2–3.
+  location: C180 Pass B2, Theorem 1, projected-data reference count and injectivity, pp. 2–3.
   relationship: formalizes
-  note: Projected-data reference count, proper spans and injectivity.
+  note: Eqs. (6)–(8) and (11)–(12) provide context for the observable data and the manuscript readouts.
 - title: Inverse spectral problems in rectangular domains
   authors:
   - name: Gregory Eskin
@@ -36,9 +37,10 @@ sources:
   relationship: background
   note: Related spectral inverse methods.
 status:
-  scope: Theorem 1 uses fixed support, metric array, and reference architecture. Positive gains and
-    exact agreement of all supplied projected data force both competitors to coincide. Raw acquisition
-    and edited-prefix stability remain outside the selected theorem.
+  scope: The compared statement gives a reference count of twice the support size plus twice
+    the maximum multiplicity on one unoriented line, two distinct anchors per target, and proper
+    observed spans. Equal supplied data for two competitors with positive gains force equal payloads
+    and gains for the same references, anchors, phase map and metric array.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -57,15 +59,19 @@ automation:
     framework: Codex
   notes: Mark Gladden designed and directed the research. AI systems wrote and checked the Lean proof.
 fidelity:
-  divergences: The theorem permits empty support and general real arrays and specializes to the positive
-    physical cometric. The manuscript’s spectral bridge is separate.
+  divergences: The compared statement leaves the manuscript’s line isolation, pairwise distinct reference
+    lines disjoint from target lines, and prescribed anchor and translated-anchor phases unstated.
+    It concludes injectivity. The gain and payload readout identities in Eqs. (6)–(8) and (11)–(12),
+    raw spectral acquisition and edited-prefix stability are outside the selected scope. The Lean statement
+    permits empty support and arbitrary real metric arrays.
 review:
-  status: manuscript and statement fidelity reviewed
-  notes: Proof checked locally with exact source and statement receipts.
+  status: local proof and source checks
+  notes: AbPh Lean checked the proof and exact source and statement readbacks, including both Comparator
+    kernels. Codex checked the revised README and metadata against the compared Lean declaration.
 alignment:
   namespace: C180ProjectedJetReview
   statements:
-  - source: C180 Pass B2, Theorem 1 and Eqs. (6)–(8), (11)–(12), pp. 2–3.
+  - source: C180 Pass B2, Theorem 1, projected-data reference count and injectivity, pp. 2–3.
     lean: C180ProjectedJetReview.actual_projected_jet_bank_inverse
     module: Solution
     status: proved
