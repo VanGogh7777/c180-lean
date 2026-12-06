@@ -1,0 +1,44 @@
+name = "c180_b246_projected_jet_inverse"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "C180ReviewModel"
+srcDir = "src"
+roots = ["C180ReviewModel.ProjectedJet"]
+
+[[lean_lib]]
+name = "C180Native"
+srcDir = "src"
+roots = [
+    "C180Anchor.MomentCurve",
+    "C180Anchor.Layer",
+    "C180Anchor.Assembly",
+    "C180Anchor.Schedule",
+    "C180Anchor.Layering",
+    "C180Generic.Phases",
+    "C180Bank.Cubic",
+    "C180Bank.Haar",
+    "C180Generic.Saturation",
+    "C180Generic.Projection",
+    "C180Generic.Energy",
+    "C180Bank.Readout",
+    "C180Generic.Readout"
+]
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Audit"
+srcDir = "src"
+roots = ["Audit.Signatures"]

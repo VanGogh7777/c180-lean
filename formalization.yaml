@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Finite reference design and inverse from supplied projected Bloch data
+  description: For finite Fourier support without zero or opposite labels in dimension at least three,
+    an exact shared two-quadrature reference design identifies arbitrary complex payload coefficients
+    and positive reference gains from the supplied projected Haar powers and complete centered third
+    jets.
+  authors:
+  - name: Mark Gladden
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math-ph
+  msc2020:
+  - 35R30
+  - 42B05
+  - 81Q10
+sources:
+- title: Finite reference designs for inverse Bloch spectroscopy
+  authors:
+  - name: Mark Gladden
+  type: paper
+  id: sha256:3b98a46c5b317805b70ba7e0b64232d1682770713bdf673c058f6a1f3f196bb1
+  location: C180 Pass B2, Theorem 1 and Eqs. (6)–(8), (11)–(12), pp. 2–3.
+  relationship: formalizes
+  note: Projected-data reference count, proper spans and injectivity.
+- title: Inverse spectral problems in rectangular domains
+  authors:
+  - name: Gregory Eskin
+  - name: James Ralston
+  type: paper
+  id: https://arxiv.org/abs/math/0407213v2
+  relationship: background
+  note: Related spectral inverse methods.
+status:
+  scope: Theorem 1 uses fixed support, metric array, and reference architecture. Positive gains and
+    exact agreement of all supplied projected data force both competitors to coincide. Raw acquisition
+    and edited-prefix stability remain outside the selected theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: C180ProjectedJetReview.actual_projected_jet_bank_inverse
+    file: src/Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2 Astra (Ultra)
+    framework: Codex
+  notes: Mark Gladden designed and directed the research. AI systems wrote and checked the Lean proof.
+fidelity:
+  divergences: The theorem permits empty support and general real arrays and specializes to the positive
+    physical cometric. The manuscript’s spectral bridge is separate.
+review:
+  status: manuscript and statement fidelity reviewed
+  notes: Proof checked locally with exact source and statement receipts.
+alignment:
+  namespace: C180ProjectedJetReview
+  statements:
+  - source: C180 Pass B2, Theorem 1 and Eqs. (6)–(8), (11)–(12), pp. 2–3.
+    lean: C180ProjectedJetReview.actual_projected_jet_bank_inverse
+    module: Solution
+    status: proved
+acknowledgements: Mathlib community and Lean maintainers.
